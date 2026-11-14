@@ -1,5 +1,253 @@
 # Changelog
 
+## [1.4.7] - 2026-11-14
+
+### Repository Bulk Operations & Cancellation Support
+
+- **Uncap batch operation limits**: removed the 100-item batch ceiling across repository selection, bulk installation, uninstallation, and updates. Users can now select and bulk-process large repositories containing hundreds of skills (such as `google/skills` with nearly 200 skills) in a single action (#90).
+- **Live batch progress feedback**: display real-time operation progress and skill names during bulk tasks, with text truncation preventing layout overflow for long skill identifiers.
+- **Cancel batch operations at any time**: a responsive Stop button is available in the dialog footer throughout bulk execution. Users can safely halt running batches at any point; completed items are preserved and the summary accurately reports both finished and unexecuted skills (#90).
+
+## [1.4.6] - 2026-11-13
+
+### Skill Token Cost Estimation & Display
+
+- **Inline description token badges**: displays estimated description token counts directly in skill rows, with full description/body token breakdowns on hover and keyboard/screen-reader accessibility support.
+- **Persistent system prompt token total**: the status bar now displays the live sum of description tokens across all active, model-invocable skills, giving users clear visibility into persistent system prompt costs.
+- **Invocation policy and status awareness**: distinguishes manual-only (`disable-model-invocation: true`), blocked, disabled, and overridden skills with precise tooltip notes clarifying that they do not stay in the persistent prompt catalog.
+- **Detailed token breakdown in modals**: skill detail views now present formatted token counts for both description and body alongside runtime loading notes.
+
+### Compatibility
+
+- Verified full compatibility with DeepSeek Harness `0.2.2-rc.3`, smoothly supporting the latest Web and Desktop runtimes.
+
+## [1.4.5] - 2026-11-13
+
+### Settings UI Standardization
+
+- Unified settings header card: wrapped the header in an elevated card container using standard design tokens for light and dark themes.
+- Native button and icon styling: updated the issue feedback action to use the host's native pen icon and outline button primitive.
+
+## [1.4.3] - 2026-11-12
+
+### Compatibility & Maintenance
+
+- Verified full compatibility with DeepSeek Harness `0.2.2-rc.2`, covering all `0.2.x` RC hosts (`0.2.0-rc.1` through `0.2.2-rc.2`).
+- Align development dependencies with official `0.2.2-rc.2`, Cordis `4.1.0`, and Schemastery `3.19.0`, and update compatibility badges and verified host lists across all README manuals.
+
+[Chinese](CHANGELOG.zh-CN.md)
+
+## [1.4.2] - 2026-11-12
+
+### New Features
+
+- **Discover and browse built-in Agent Preset skills**: skills bundled with official built-in presets (such as Creator Mode) are now automatically discovered, categorized, and presented at the bottom of the global skills list with read-only detail inspection (#86).
+- **Full skill lifecycle management for custom Agent Presets**: custom Agent Preset folders using absolute paths enjoy full parity with standard skills — toggle individual skills or the entire preset source on/off (actively intercepted in host runtime), organize categories and notes, create, upload, import from folders, install/uninstall via Git repositories and registries, move to Trash, and restore back to the original preset folder (#86).
+- **Three-way Destination Picker**: creation, import, and repository installation modals now allow selecting between Global (User), Workspace (Project), and Custom Agent Preset targets, while preventing unsafe writes to preset paths that overlap with global directories (#86).
+
+### Behavior Changes
+
+- **Localized preset display and multi-folder disambiguation**: built-in preset labels automatically adapt to the host locale, and presets configured with multiple skill folders are numbered sequentially across all views, filters, repository copy tags, and Trash (#86).
+- **Read-only built-in and relative presets**: official built-in presets and relative-path presets remain read-only without toggles, whereas custom absolute-path presets support full toggling and lifecycle management (#86).
+- **Refined conflict detection in repositories**: repository skill lists no longer report false-positive conflicts against read-only built-in preset skills, while preserving duplicate protection across user, custom preset, and external Agent sources.
+
+[Chinese](CHANGELOG.zh-CN.md)
+
+## [1.4.1] - 2026-11-10
+
+### New Features
+
+- **Distinguish invocation policy from manager state in skill list**: skills declaring `disable-model-invocation: true` in `SKILL.md` now display a native host "Manual only" badge beside the skill name with an informative hover tooltip (model cannot invoke automatically; manual invocation via / remains available). Standard skills stay visually silent to prevent clutter (#85).
+- **Single-field clarity in skill details**: skill details now feature a dedicated single-line "Invocation" attribute clearly stating whether the skill is "Model + Manual" or "Manual only (disable-model-invocation: true)", eliminating redundant deduced state comparisons (#85).
+- **Search by invocation mode**: typing keywords such as "Manual only" or "manual" in the list search box instantly filters and matches skills declared for manual invocation only (#85).
+
+[Chinese](CHANGELOG.zh-CN.md)
+
+## [1.4.0] - 2026-11-09
+
+### New Features
+
+- **Full support for 8 host languages**: added plugin metadata manifests (`locale/*.json`) and comprehensive documentation for German, Spanish, French, Japanese, Portuguese, and Russian, delivering native descriptions and guides across all supported host locales.
+
+### Behavior Changes
+
+- **Retire in-panel update entry and toggle**: the plugin's installation and update lifecycle is now managed uniformly by the DSH host plugin manager. The "Check for updates" button in the header and the redundant update toggle in bundle settings have been removed.
+- **Enrich standard plugin metadata**: added publisher details, standardized icon export paths, and declared manifest version for seamless compatibility with host package managers.
+
+[Chinese](CHANGELOG.zh-CN.md)
+
+## [1.3.1] - 2026-11-09
+
+### Behavior Changes
+
+- **Toolbar layout optimized to prevent boundary clipping**: on the default DSH desktop window, top-right action buttons such as "Import skill" and "Source folders" are no longer cut off by the container boundary (#83).
+- **Consolidate grouping and invocation status filters**: the separate "Group by" and "Status" menus are combined into a single multi-section dropdown that displays current active filters adaptively when closed, freeing up horizontal space.
+- **Unify action buttons into an add menu**: action buttons across Global Skills and Project Skills tabs are standardized to a Refresh button and a "➕" add dropdown menu, providing consistent access to creating skills, importing skills, and managing source folders.
+
+[Chinese](CHANGELOG.zh-CN.md)
+
+
+## [1.3.0] - 2026-11-08
+
+### New Features
+
+- **Bulk operations for skill repositories**: select several entries and install, check for updates, update, restore the previous version, or uninstall in one run. A preflight shows what will run and what will be skipped, and each item reports success, failure, skip, or not run.
+- **The batch scope is spelled out in the header**: items hidden by filters stay selected, and the header says so before you run anything.
+
+### Behavior Changes
+
+- **Reinstalling after a permanent delete no longer creates duplicate records**: the same skill used to come back as two source records, which then failed with "install record is ambiguous, choose a location"; there is now always exactly one.
+- **A failed permanent delete keeps both the backup and the source record**: if writing provenance or removing the files fails, the trash entry stays and its source record is kept, so you can still restore or retry instead of being left with missing files and a stale record.
+- **A state file that already exceeds 16 MiB can still shrink by deleting trash entries**: the write was rejected before, which made the size limit a dead end.
+- **An interrupted uninstall recovers on its own**: if a single uninstall fails midway, reopening the repository page confirms the files and restores the source record instead of leaving a dangling trash entry.
+- **Batch runs no longer show a possibly wrong progress percentage**: the current phase is shown instead, so concurrent windows cannot interfere. The internal `POST /repositories/progress` endpoint was removed with it, so any external script calling it now gets a 404.
+- **A failed batch uninstall no longer certifies an edited copy as installed**: when files change during the move, that copy now shows as untracked (conflicting) and is claimed again automatically once the files match the install record, so both entry points agree about the same failure.
+- **Clearing the repository list also clears the selection**: removing the last repository no longer leaves a stale selected count or a persisted selection that comes back later.
+- **"Retry failed items" says so when nothing is left to retry**: it no longer does nothing silently when the state changed.
+- **Select-all uses a short label**: long repository names no longer push the header out. Checkboxes now use host controls, so keyboard and screen-reader behavior matches the rest of DSH.
+
+[Chinese](CHANGELOG.zh-CN.md)
+
+
+## [1.2.35] - 2026-11-06
+
+### Behavior Changes
+
+- **Skill repositories are fetched on demand, and size limits apply while downloading**:
+  - every repository source now downloads only the skill directories, so README images and other unrelated assets no longer count; this requires Git on the machine, and adding a repository asks you to install Git when it is missing;
+  - size limits take effect during the transfer: free disk space is checked first, and an oversized repository stops immediately with the real limit and the actual size instead of failing after the download;
+  - installing reuses the already scanned checkout, so nothing is downloaded twice;
+  - upgrade note: the first install from a repository added before this version shows "repository cache missing or expired, refresh the repository and retry" — one refresh migrates it.
+
+[ChineseDocs](CHANGELOG.zh-CN.md)
+
+## [1.2.34] - 2026-11-06
+
+### Improvements
+
+- **Load large skill repositories without size-limit errors** (Issue #79):
+  - GitHub repositories are now fetched on demand: only directories containing `SKILL.md` are downloaded, so README screenshots and other unrelated assets no longer count against the size limit (the reported 235 MiB repository now transfers about 20 MiB while listing all 177 skills);
+  - Repository scanning and installation are no longer capped by the old 32 MiB archive limit; when no usable local Git is available, the plugin falls back to the previous full-archive download;
+  - The snapshot version badge now shows the Git commit of GitHub repositories.
+
+[ChineseDocs](CHANGELOG.zh-CN.md)
+
+## [1.2.33] - 2026-11-05
+
+### Improvements
+
+- **Allow closing the repository management modal during updates and scans** (Issue #78):
+  - In the "Discover Skills -> Manage Repositories" panel, clicking the top-right close button (X) now immediately closes the modal while repository updates or initial scans are in progress.
+  - Background refresh tasks continue smoothly with progress visible on the main page, avoiding modal freeze during network delays.
+
+[ChineseDocs](CHANGELOG.zh-CN.md)
+
+## [1.2.32] - 2026-11-05
+
+### Security & Compatibility
+
+- **Require authenticated host connection for management routes** (PR #76):
+  - Completely remove legacy raw HTTP fallback routes; privileged management APIs and plugin updater strictly require authenticated host services and fail-closed with a warning when absent, improving defense-in-depth.
+  - Enforce strict same-origin validation on plugin updates, improving overall runtime security.
+
+[ChineseDocs](CHANGELOG.zh-CN.md)
+
+## [1.2.31] - 2026-11-05
+
+### Added & Improvements
+
+- **Add "Group by source repository" view** (PR #69):
+  - Toggle between "Source directory" and "Source repository" directly in the skills management list.
+  - Automatically aggregates skills under each source directory into repositories and subdirectories using verified install records, lockfiles, and skill metadata.
+  - Automatically identifies platform brand icons (GitHub, GitLab, Gitee, and Git for self-hosted instances) matching native group action button styles.
+  - Extends skill search to match against repository names and in-repository category paths.
+- **Auto-approve skill creation in danger-full-access mode** (Issue #77):
+  - Skips redundant approval prompts when invoking the skill creation tool inside sessions configured for full file access, avoiding unexpected rejections in unattended mode.
+
+[ChineseDocs](CHANGELOG.zh-CN.md)
+
+## [1.2.30] - 2026-11-04
+
+### Compatibility & Dependencies
+
+- Align with official DSH `0.2.2-rc.1` release; upgrade development dependencies to `0.2.2-rc.1`.
+- Clean up obsolete alpha versions from the host compatibility matrix; support all `0.2.x` RC hosts (`0.2.0-rc.1` through `0.2.2-rc.1`).
+- Update documentation badges and verified build ranges.
+
+## 1.2.29 - 2026-11-04
+
+- Fix settings navigation icon fallback to generic gear on legacy hosts, ensuring the custom skills icon displays properly.
+- Fix settings section disappearing when toggling the skills manager entry location between sidebar and settings on legacy hosts.
+- Improve navigation icon selector compatibility with external settings theme skins.
+
+## 1.2.28 - 2026-11-03
+
+- Integrate official native settings navigation icon slot: present dedicated vector icon on newer hosts while maintaining graceful compatibility with older hosts to prevent dual icons.
+
+## 1.2.26 - 2026-11-01
+
+- Improve responsive layout on mobile and narrow viewports:
+  - Prevent ugly single-character wrapping on segmented view tabs (Global/Project/Repositories/Trash);
+  - Upgrade summary stats cards into a 2x2 grid on narrow containers, saving 50% vertical height and improving above-the-fold space utilization;
+  - Support responsive wrapping for filter toolbar on narrow screens, letting the search input span the full second row to completely eliminate clipping overflow.
+
+## 1.2.25 - 2026-11-01
+
+- Support arbitrary public Git hosting platforms and proxy mirrors (Issue #74):
+  - Allow adding any valid Git HTTPS / HTTP repository URLs, including GitLab, Gitee, GitCode, Codeup, self-hosted Git services, and GitHub acceleration proxy mirrors (such as `gh-proxy.com`);
+  - Automatically detect the repository platform and display brand icons (GitHub, GitLab, Gitee, and a generic Git icon for self-hosted / other servers);
+  - Add remote connectivity checks prior to adding repositories with clear error messages for unreachable URLs;
+  - Improve checkout support for large skill repositories, preventing unexpected size limit rejections during clone;
+  - Adopt host native refresh and rotating loading icons, resolving distortion and visual overlap to align seamlessly with DSH host appearance.
+
+## 1.2.24 - 2026-10-31
+
+- Support custom skill notes without modifying `SKILL.md` (Issue #73):
+  - Add "Edit note" option under skill card "More" menu to record custom descriptions and usage scenarios;
+  - Display custom notes directly on skill cards while preserving the original prompt description in tooltip;
+  - Support searching skill cards by custom notes keywords;
+  - Store notes safely in plugin display mapping layer without modifying underlying `SKILL.md` files;
+  - Automatically cleanup note entries upon permanently deleting trash items or removing custom sources, while protecting active skills with the same name.
+
+## 1.2.23 - 2026-10-29
+
+- Refactor API routes to host `connection.fetch.register`:
+  - Delegate API routes to host `connection.fetch.register`, unifying network admission and cookie authentication with official host semantics;
+  - Remove bespoke host fence and `webStartup` inspection, preventing Cordis Context Proxy errors from un-injected property access;
+  - Rely on host `connection.admit` for loopback, listener bind addresses, and `--trusted-host` entries;
+  - Notice for reverse proxy and custom domain deployments: configured trusted domains should be passed via host `--trusted-host` option.
+- Distinguish workspace path error reasons and preserve errno in diagnostics (Issue #72):
+  - Differentiate `ENOENT`/`ENOTDIR` as `warning.project.missing` and `EACCES`/`EPERM` as `warning.project.unreadable` with errno;
+  - Display granular error reasons in workspace dropdown when paths are unavailable.
+
+## 1.2.22 - 2026-10-29
+
+- Fix 403 Forbidden Host on DSH 0.2.x with LAN IP and remote access (Issue #71):
+  - Completely remove legacy DSH 0.1.x `webRuntime` access, preventing Cordis Context Proxy errors from short-circuiting service fallback;
+  - Fully align with DSH 0.2.x `webStartup` service to properly inherit `--trusted-host` entries;
+  - Admit `--host` listener bind address authorities across arbitrary ports matching host fence semantics, resolving 403 errors when accessing via LAN IP;
+  - Extract authority host from `--public-url` when specified;
+  - Add `DSH_SKILLS_MANAGER_TRUSTED_HOSTS` environment variable fallback (comma-separated list of accepted authorities) for reverse proxy and custom domain deployments.
+
+## 1.2.21 - 2026-10-28
+
+- Fix Windows transient directory rename locks: Reuse `renameWithRetry` across atomic skill copy, upload staging, skill creation, and repository updates to automatically retry on transient `EPERM`/`EBUSY` locks caused by background filesystem indexers or antivirus scanners, preventing spurious "Import failed" errors.
+
+## 1.2.20 - 2026-10-26
+
+- Support registering custom skill sources: Allow adding skill folders for third-party agents outside the built-in list as read-only external sources, persisted to the `customSources` section in `roots.json` with full support for grouping, categories, and toggles (Issue #67, PR #68).
+- Scan product directories for skill candidates: Add automatic detection of sub-profile skill folders up to two levels down, reporting skill counts, conflicts, and registration states for one-click batch registration (PR #68).
+- Refine custom source form UX: Place the display name field before the folder path field; retain the settings modal and smoothly fallback to remaining sources when unregistering a custom source, keeping scan candidates up to date.
+- Modal action layout polish: Add visual separation and ample margin between form actions and the global footer buttons, preventing misclicks and visual grouping ambiguity.
+
+## 1.2.19 - 2026-10-25
+
+- Configurable external skill source folders: External read-only agent sources (Codex, Claude Code, Cursor, CC Switch, Google Antigravity, etc.) can now be pointed at custom folders directly from the UI, persisted to `~/.dsh/skills-manager/roots.json` taking precedence over environment variables with immediate effect (PR #66).
+- New header "Source folders…" management action with in-dialog source switching, enabling first-time configuration for sources that are empty or have missing default directories.
+- Fix custom folder dialog pre-fill: Retain the currently active directory instead of falling back to default, preventing accidental resets when saving without edits.
+- Atomic configuration persistence: Commit in-memory root path configuration only after successful disk writes, preventing memory contamination on filesystem errors.
+- Responsive custom badge layout: Move the "Custom" badge into the header label to ensure visibility even when paths are hidden in narrow container widths.
+
 ## 1.2.18 - 2026-10-24
 
 - Upgrade host admission policy: Declare `engines.dsh: ">=0.2.0-rc.1 <0.3.0-0"` to support the entire DeepSeek Harness `0.2.x` line (including `0.2.0-rc.1` onwards, future alphas, RCs, and stable releases) without requiring routine plugin version bumps.
@@ -142,7 +390,7 @@
 
 - Support DSH `0.2.1-alpha.2` while retaining all existing supported versions.
 
-[简体中文](CHANGELOG.zh-CN.md)
+[Simplified Chinese](CHANGELOG.zh-CN.md)
 
 ## 1.1.16 - 2026-10-12
 

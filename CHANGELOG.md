@@ -1,5 +1,119 @@
 # Changelog
 
+## [1.5.7] - 2026-12-01
+
+### Symlink & Junction Support for User Roots, Directory Picker, and Local Imports
+
+- **Valid symlinks and Windows junctions for user skill roots**: allowed reading, creating, editing, trashing, restoring, and installing or updating repository skills when user `.dsh` / `.agents` roots or their `skills` directories point to real target directories (such as another drive), instead of rejecting writes as unsafe (#104). Broken links, cyclic links, links to files, top-level directory symlinks inside skill roots, and symlinked project-level `.dsh` / `.agents` roots remain restricted or blocked.
+- **Directory picker and local import symlink support**: displayed valid directory symlinks and Windows junctions in the directory picker while filtering out broken and file links, supported importing skills from sources containing valid symlinks by materializing linked targets as regular files, and ensured the 64-level import depth limit applies strictly to directories rather than regular files inside a depth-64 directory.
+- **Clearer repository directory error feedback**: separated unavailable/non-directory repository errors from invalid or disallowed symlink errors with dedicated Chinese and English client error messages.
+
+## [1.5.6] - 2026-11-29
+
+### DeepSeek Harness 0.2.3-alpha.3 Host Compatibility
+
+- **DeepSeek Harness 0.2.3-alpha.3 host support**: verified and aligned compatibility with official host `0.2.3-alpha.3` (supporting `0.2.2-rc.1` through `0.2.3-alpha.3`), ensuring stable skill management across the latest Web and Desktop host runtimes.
+- **Compatibility matrix and runtime verification**: updated published host compatibility documentation and strengthened automated compatibility and Node.js runtime checks across supported environments.
+
+## [1.5.5] - 2026-11-24
+
+### DeepSeek Harness 0.2.3 Host Compatibility and UI Localization
+
+- **DeepSeek Harness 0.2.3 host support**: fully supported the latest official host 0.2.3-alpha.2, ensuring stable skill management and smooth operation across latest host environments.
+- **UI localization and date formatting resilience**: improved locale and timestamp detection across different host generations, ensuring dates in the trash bin and interface strings adapt seamlessly to user locale preferences.
+
+## [1.5.4] - 2026-11-24
+
+### Settings Navigation Icon Compatibility Fix
+
+- **Custom host settings icon restoration**: fixed an issue where the navigation icon for the "Skills" section could disappear or appear blank in custom desktop hosts like DS-Bot, restoring visual consistency with other settings entries (#49).
+- **Navigation icon display stability**: improved icon rendering across various UI skins and desktop host environments to ensure stable and unified appearance (#49).
+
+## [1.5.3] - 2026-11-23
+
+### Multiline Skill Description Separators
+
+- **Preserve separators in multiline descriptions**: supported retaining horizontal separator lines (`---`) inside block scalar descriptions (`|-`, `|`, `>-`) without truncating description content or dropping following metadata (#99).
+- **Ensure skill metadata integrity**: guaranteed that skill names, authors, and configuration fields defined after multiline descriptions are properly recognized and displayed in the skill manager UI (#99).
+
+## [1.5.2] - 2026-11-23
+
+### Lightweight Host and Reverse Proxy Support
+
+- **Standalone and lightweight host compatibility**: fully supported loading and managing agent skills in lightweight and single-process host environments (such as dsh-go) without central connection services (#84).
+- **Flexible reverse proxy deployment**: supported accessing plugin interfaces through arbitrary reverse proxy sub-paths, ensuring reliable access across varied deployment topologies and intranet environments (#84).
+
+### Network Stability and Transfer Protection
+
+- **Robust transfer handling**: improved response handling when transferring large payloads or encountering interrupted client connections, preventing stalled requests and improving reliability during network instability.
+
+## [1.5.1] - 2026-11-23
+
+### Category Custom Reordering and Natural Sorting
+
+- **Category reordering and natural sorting**: added "Move up" and "Move down" actions on category cards to customize the display order of categories; provided a quick "Sort by name" action in the source toolbar to instantly sort categories in ascending or descending natural order (#98).
+
+### Category Name Length Limit
+
+- **64-character category name limit**: expanded the character limit for category names from 24 to 64 characters, allowing more expressive category names; added truncation styling and full text tooltips for long category names in the interface (#98).
+
+## [1.5.0] - 2026-11-19
+
+### Host Compatibility Matrix
+
+- **DeepSeek Harness 0.2.2-rc.5 support**: verified full compatibility with DeepSeek Harness `0.2.2-rc.5`, aligning the supported host matrix to `>=0.2.2-rc.1 <0.3.0-0`. Users on `0.1.x` hosts should install plugin `1.1.23`; users on `0.2.0.x` or `0.2.1.x` hosts should install plugin `1.4.12` instead of `@latest`.
+
+### Native Switch Interaction
+
+- **Host-native Switch alignment**: updated toggle switches across skill lists and details to align with the host's native Switch styling and interactive feedback, delivering consistent toggle transitions and accessible state indication.
+
+### Skill Management Experience
+
+- **Smoother skill workflows**: optimized search responsiveness, category keyboard submissions, and local skill package parsing for a cleaner, faster management workflow.
+
+## [1.4.12] - 2026-11-18
+
+### Search Input Clear Button
+
+- **Search input clear button**: added a dedicated clear button (`×`) on the right side of search inputs across skill lists, repositories, and discovery catalogs (#96).
+- **Quick clear via click or Esc**: the clear button appears when there is text in the search box; clicking it or pressing `Esc` instantly clears the search query and restores the full list while retaining input focus.
+
+### Category Modal Keyboard Interaction
+
+- **Submit category on Enter**: pressing `Enter` inside the category name input when creating or renaming a category now immediately submits the action, providing a seamless keyboard workflow.
+
+### Compatibility
+
+- Verified full compatibility with DeepSeek Harness `0.2.2-rc.4`, smoothly supporting the latest Web and Desktop runtimes.
+
+## [1.4.11] - 2026-11-16
+
+### Official Office Built-in Skills Management Support
+
+- **Manage DSH official Office built-in skills**: added full support for discovering and managing official Office skills introduced in DeepSeek Harness 0.2.2-rc.2 and above (such as `office`, `office-docx`, `office-pptx`, and `office-xlsx`) (#95).
+- **Source and per-skill toggle control**: when the host environment includes built-in Office skills, the "Official Office" source automatically appears in the skills list (older hosts without these skills maintain a clean view); allows users to view skill details, estimate Token costs, and add categories or custom notes; seamlessly supports toggling the entire Office source or individual Office skills, ensuring disabled skills are immediately excluded from model invocation.
+
+## [1.4.10] - 2026-11-15
+
+### Entry Location Preference Persistence Fix
+
+- **Persist entry location preference across restarts**: fixed an issue where configuring the skills manager entry location to "sidebar only" (or any chosen preference) would be reset to show in both locations upon restarting DeepSeek Harness, causing the skills manager item to unexpectedly reappear in the settings page (#94). Selected placement preferences now remain stable and preserved across application restarts.
+
+## [1.4.9] - 2026-11-15
+
+### Complex Skill Catalog Installation & Mid-Run Cancellation
+
+- **Uncap complex skill catalog install limits**: resolved an issue where installing complex productivity skills containing extensive templates, scripts, and references (such as `ppt-master`) from community catalogs was erroneously blocked as invalid or oversized data (#93). Full support is now in place for complex skill packages spanning hundreds of files and tens of MiBs.
+- **Stop catalog downloads**: when installing from an online catalog, the modal offers a Stop button during the download phase. Users can halt slow downloads at any time; the download is aborted without writing any files and the UI becomes usable again immediately.
+- **Honest cancellation boundaries**: local repository install, uninstall, and delete are atomic writes that would leave partial state if interrupted, so they no longer show a stop button and simply report progress. Bulk operations can still be stopped safely between items.
+
+## [1.4.8] - 2026-11-14
+
+### Full File Access Mode Skill Creation Deadlock Fix
+
+- **Resolve skill creation rejection in Danger Full Access mode**: fixed an issue where AI attempts to create skills using the `create_skill` tool were automatically rejected and falsely reported as "user rejected" when running in full file access mode (`danger-full-access`).
+- **Prevent unattended mode deadlocks**: ensured skill creation tools can execute smoothly without unexpected approval interruptions when strict unattended policy (`approval: never`) is configured, eliminating deadlocks where the AI repeatedly asks the user for authorization (#92).
+
 ## [1.4.7] - 2026-11-14
 
 ### Repository Bulk Operations & Cancellation Support
@@ -35,7 +149,7 @@
 - Verified full compatibility with DeepSeek Harness `0.2.2-rc.2`, covering all `0.2.x` RC hosts (`0.2.0-rc.1` through `0.2.2-rc.2`).
 - Align development dependencies with official `0.2.2-rc.2`, Cordis `4.1.0`, and Schemastery `3.19.0`, and update compatibility badges and verified host lists across all README manuals.
 
-[Chinese](CHANGELOG.zh-CN.md)
+[中文](CHANGELOG.zh-CN.md)
 
 ## [1.4.2] - 2026-11-12
 
@@ -51,7 +165,7 @@
 - **Read-only built-in and relative presets**: official built-in presets and relative-path presets remain read-only without toggles, whereas custom absolute-path presets support full toggling and lifecycle management (#86).
 - **Refined conflict detection in repositories**: repository skill lists no longer report false-positive conflicts against read-only built-in preset skills, while preserving duplicate protection across user, custom preset, and external Agent sources.
 
-[Chinese](CHANGELOG.zh-CN.md)
+[中文](CHANGELOG.zh-CN.md)
 
 ## [1.4.1] - 2026-11-10
 
@@ -61,7 +175,7 @@
 - **Single-field clarity in skill details**: skill details now feature a dedicated single-line "Invocation" attribute clearly stating whether the skill is "Model + Manual" or "Manual only (disable-model-invocation: true)", eliminating redundant deduced state comparisons (#85).
 - **Search by invocation mode**: typing keywords such as "Manual only" or "manual" in the list search box instantly filters and matches skills declared for manual invocation only (#85).
 
-[Chinese](CHANGELOG.zh-CN.md)
+[中文](CHANGELOG.zh-CN.md)
 
 ## [1.4.0] - 2026-11-09
 
@@ -74,7 +188,7 @@
 - **Retire in-panel update entry and toggle**: the plugin's installation and update lifecycle is now managed uniformly by the DSH host plugin manager. The "Check for updates" button in the header and the redundant update toggle in bundle settings have been removed.
 - **Enrich standard plugin metadata**: added publisher details, standardized icon export paths, and declared manifest version for seamless compatibility with host package managers.
 
-[Chinese](CHANGELOG.zh-CN.md)
+[中文](CHANGELOG.zh-CN.md)
 
 ## [1.3.1] - 2026-11-09
 
@@ -84,7 +198,7 @@
 - **Consolidate grouping and invocation status filters**: the separate "Group by" and "Status" menus are combined into a single multi-section dropdown that displays current active filters adaptively when closed, freeing up horizontal space.
 - **Unify action buttons into an add menu**: action buttons across Global Skills and Project Skills tabs are standardized to a Refresh button and a "➕" add dropdown menu, providing consistent access to creating skills, importing skills, and managing source folders.
 
-[Chinese](CHANGELOG.zh-CN.md)
+[中文](CHANGELOG.zh-CN.md)
 
 
 ## [1.3.0] - 2026-11-08
@@ -106,7 +220,7 @@
 - **"Retry failed items" says so when nothing is left to retry**: it no longer does nothing silently when the state changed.
 - **Select-all uses a short label**: long repository names no longer push the header out. Checkboxes now use host controls, so keyboard and screen-reader behavior matches the rest of DSH.
 
-[Chinese](CHANGELOG.zh-CN.md)
+[中文](CHANGELOG.zh-CN.md)
 
 
 ## [1.2.35] - 2026-11-06
@@ -119,7 +233,7 @@
   - installing reuses the already scanned checkout, so nothing is downloaded twice;
   - upgrade note: the first install from a repository added before this version shows "repository cache missing or expired, refresh the repository and retry" — one refresh migrates it.
 
-[ChineseDocs](CHANGELOG.zh-CN.md)
+[中文文档](CHANGELOG.zh-CN.md)
 
 ## [1.2.34] - 2026-11-06
 
@@ -130,7 +244,7 @@
   - Repository scanning and installation are no longer capped by the old 32 MiB archive limit; when no usable local Git is available, the plugin falls back to the previous full-archive download;
   - The snapshot version badge now shows the Git commit of GitHub repositories.
 
-[ChineseDocs](CHANGELOG.zh-CN.md)
+[中文文档](CHANGELOG.zh-CN.md)
 
 ## [1.2.33] - 2026-11-05
 
@@ -140,7 +254,7 @@
   - In the "Discover Skills -> Manage Repositories" panel, clicking the top-right close button (X) now immediately closes the modal while repository updates or initial scans are in progress.
   - Background refresh tasks continue smoothly with progress visible on the main page, avoiding modal freeze during network delays.
 
-[ChineseDocs](CHANGELOG.zh-CN.md)
+[中文文档](CHANGELOG.zh-CN.md)
 
 ## [1.2.32] - 2026-11-05
 
@@ -150,7 +264,7 @@
   - Completely remove legacy raw HTTP fallback routes; privileged management APIs and plugin updater strictly require authenticated host services and fail-closed with a warning when absent, improving defense-in-depth.
   - Enforce strict same-origin validation on plugin updates, improving overall runtime security.
 
-[ChineseDocs](CHANGELOG.zh-CN.md)
+[中文文档](CHANGELOG.zh-CN.md)
 
 ## [1.2.31] - 2026-11-05
 
@@ -164,7 +278,7 @@
 - **Auto-approve skill creation in danger-full-access mode** (Issue #77):
   - Skips redundant approval prompts when invoking the skill creation tool inside sessions configured for full file access, avoiding unexpected rejections in unattended mode.
 
-[ChineseDocs](CHANGELOG.zh-CN.md)
+[中文文档](CHANGELOG.zh-CN.md)
 
 ## [1.2.30] - 2026-11-04
 
@@ -390,7 +504,7 @@
 
 - Support DSH `0.2.1-alpha.2` while retaining all existing supported versions.
 
-[Simplified Chinese](CHANGELOG.zh-CN.md)
+[简体中文](CHANGELOG.zh-CN.md)
 
 ## 1.1.16 - 2026-10-12
 

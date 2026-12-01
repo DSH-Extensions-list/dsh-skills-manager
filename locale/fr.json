@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Skills Manager",
-    "description": "Load and safely manage local Agent Skills in DeepSeek Harness.",
-    "detail": "README.en.md"
+    "description": "Chargez et gérez en toute sécurité vos Agent Skills locaux dans DeepSeek Harness.",
+    "detail": "README.fr.md"
   }
 }

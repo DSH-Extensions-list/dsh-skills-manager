@@ -8,7 +8,7 @@
 
   **Administra skills locales y de proyectos de forma unificada, instala desde GitHub, previsualiza actualizaciones y restaura copias de seguridad**
 
-  [Simplified Chinese](README.zh-CN.md) · [English](README.en.md) · [Daily本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+  [简体中文](README.zh-CN.md) · [English](README.en.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
   [Registro de cambios](CHANGELOG.md) · [Licencia](LICENSE)
 
@@ -16,7 +16,7 @@
   [![npm package](https://img.shields.io/npm/v/%40michengai%2Fdsh-skills-manager.svg?label=npm%20package)](https://www.npmjs.com/package/@michengai/dsh-skills-manager)
   [![npm descargas](https://img.shields.io/npm/dt/%40michengai%2Fdsh-skills-manager.svg?label=npm%20downloads)](https://www.npmjs.com/package/@michengai/dsh-skills-manager)
   [![DSH Web Plugin](https://img.shields.io/badge/DSH%20Web-Plugin-0f766e.svg)](https://github.com/MichengAI/dsh-skills-manager)
-  [![Compatible hasta DSH 0.2.2-rc.3](https://img.shields.io/badge/DSH-up%20to%200.2.2--rc.3-2563eb.svg)](#instalación)
+  [![Compatible hasta DSH 0.2.3-alpha.3](https://img.shields.io/badge/DSH-up%20to%200.2.3--alpha.3-2563eb.svg)](#instalación)
 </div>
 
 > DSH Skills Manager es un complemento de DeepSeek Harness (DSH) mantenido por la comunidad y no es un producto oficial de DeepSeek AI.
